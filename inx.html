@@ -1,0 +1,663 @@
+  
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090016">
+<title>Just For You 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #090016;
+  font-family: Georgia, serif;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+    #46104e 0%,
+    #210b35 35%,
+    #100821 65%,
+    #05000e 100%);
+}
+
+/* Фоновое свечение */
+.glow {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background: #ff238f;
+  filter: blur(110px);
+  opacity: .24;
+  animation: glow 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes glow {
+  from {
+    transform: scale(.8);
+    opacity: .15;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: .35;
+  }
+}
+
+/* Звёзды */
+#stars, #sparks, #hearts, #fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px white;
+  animation: twinkle var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .15;
+    transform: scale(.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Сердце */
+.heart-container {
+  position: relative;
+  z-index: 3;
+  width: min(75vw, 300px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  animation: heartbeat 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 17px #ff278b);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 15px #ff278b);
+  }
+  12% {
+    transform: scale(1.09);
+    filter: drop-shadow(0 0 30px #ff4ba8);
+  }
+  25% {
+    transform: scale(1.025);
+  }
+  38% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 38px #ff238f);
+  }
+  55% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 17px #ff278b);
+  }
+}
+
+/* Прожатие сердца */
+.heart-container.pressed .heart-svg {
+  animation: tapPress .3s ease-out;
+}
+
+@keyframes tapPress {
+  0% { transform: scale(1); }
+  35% { transform: scale(.82); }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.heart-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Световые волны по обводке сердца */
+.heart-trace {
+  fill: none;
+  stroke: #fff0fa;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 125 875;
+  stroke-dashoffset: 1000;
+  opacity: 0;
+  filter: drop-shadow(0 0 7px #ff42a5)
+          drop-shadow(0 0 14px #ff168c);
+  animation: trace 2.5s linear infinite;
+}
+
+.heart-trace.two {
+  stroke: #ffb5df;
+  stroke-width: 3;
+  animation-delay: .8s;
+}
+
+.heart-trace.three {
+  stroke: #ffffff;
+  stroke-width: 2;
+  animation-delay: 1.6s;
+}
+
+@keyframes trace {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  8% { opacity: 1; }
+  65% { opacity: .9; }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Блики */
+.heart-shine {
+  animation: shine 2s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%, 100% { opacity: .2; }
+  50% { opacity: 1; }
+}
+
+/* Орбиты */
+.orbit {
+  position: absolute;
+  width: 120%;
+  height: 42%;
+  border: 1px solid rgba(255, 140, 215, .28);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  animation: orbit 12s linear infinite;
+  pointer-events: none;
+}
+
+.orbit.two {
+  width: 135%;
+  height: 55%;
+  border-color: rgba(130, 120, 255, .2);
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+@keyframes orbit {
+  to { rotate: 360deg; }
+}
+
+/* Летающие сердечки на фоне */
+.floating-heart {
+  position: absolute;
+  z-index: 2;
+  color: #ff75bd;
+  font-size: var(--size);
+  left: var(--left);
+  top: var(--top);
+  opacity: 0;
+  animation: floatHeart var(--time) ease-in-out infinite;
+  animation-delay: var(--delay);
+  text-shadow: 0 0 12px #ff399d;
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) rotate(-20deg) scale(.5);
+  }
+  20% { opacity: .9; }
+  80% { opacity: .8; }
+  100% {
+    opacity: 0;
+    transform: translateY(-130px) rotate(25deg) scale(1.3);
+  }
+}
+
+/* Искры */
+.spark {
+  position: absolute;
+  z-index: 2;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffc9eb;
+  box-shadow: 0 0 12px 3px #ff69b8;
+  animation: sparkle var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+/* Огоньки */
+.firefly {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: var(--left);
+  top: var(--top);
+  border-radius: 50%;
+  background: #ffd5f0;
+  box-shadow:
+    0 0 8px 3px #ff69b8,
+    0 0 20px 5px #ff238f;
+  opacity: 0;
+  animation: firefly var(--time) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes firefly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 20px) scale(.4);
+  }
+  30% { opacity: 1; }
+  70% { opacity: .8; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--move), -100px) scale(1.5);
+  }
+}
+
+/* Сердечки и слова при нажатии */
+.tap-effect {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  white-space: nowrap;
+  left: 0;
+  top: 0;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  color: #ffb5df;
+  text-shadow:
+    0 0 8px #ff42a5,
+    0 0 15px #ff168c;
+  will-change: transform, opacity;
+  animation: tapFly 1.05s ease-out forwards;
+}
+
+@keyframes tapFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(.3);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(
+        calc(-50% + var(--move-x)),
+        calc(-50% + var(--move-y)),
+        0
+      )
+      scale(.75)
+      rotate(var(--rotation));
+  }
+}
+
+/* Подпись */
+.footer {
+  position: absolute;
+  bottom: 4%;
+  z-index: 5;
+  color: #e9b5d8;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 4px;
+  opacity: .8;
+  text-shadow: 0 0 12px #ff69b8;
+  pointer-events: none;
+}
+
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+  <div class="glow"></div>
+
+  <div id="stars"></div>
+  <div id="sparks"></div>
+  <div id="hearts"></div>
+  <div id="fireflies"></div>
+
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+
+  <!-- Сердце, на которое можно нажимать -->
+  <div class="heart-container" id="mainHeart">
+
+    <svg class="heart-svg"
+         viewBox="0 0 300 280"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="heartGradient"
+          x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffb5df"/>
+          <stop offset="30%" stop-color="#ff4ca8"/>
+          <stop offset="70%" stop-color="#ed087b"/>
+          <stop offset="100%" stop-color="#85004e"/>
+        </linearGradient>
+
+        <linearGradient id="shineGradient"
+          x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff"/>
+          <stop offset="100%" stop-color="#ff8bc9"/>
+        </linearGradient>
+
+        <filter id="heartGlow">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+      </defs>
+
+      <!-- Тень -->
+      <path
+        d="M150 255 C125 228 25 153 25 91
+        C25 25 105 4 150 70
+        C195 4 275 25 275 91
+        C275 153 175 228 150 255Z"
+        fill="#ff168c"
+        opacity=".45"
+        filter="url(#heartGlow)"
+      />
+
+      <!-- Основное сердце -->
+      <path
+        id="heartShape"
+        d="M150 255 C125 228 25 153 25 91
+        C25 25 105 4 150 70
+        C195 4 275 25 275 91
+        C275 153 175 228 150 255Z"
+        fill="url(#heartGradient)"
+        stroke="#ff8acb"
+        stroke-width="3"
+      />
+
+      <!-- Светящиеся следы -->
+      <path class="heart-trace"
+        pathLength="1000"
+        d="M150 255 C125 228 25 153 25 91
+        C25 25 105 4 150 70
+        C195 4 275 25 275 91
+        C275 153 175 228 150 255Z"/>
+
+      <path class="heart-trace two"
+        pathLength="1000"
+        d="M150 255 C125 228 25 153 25 91
+        C25 25 105 4 150 70
+        C195 4 275 25 275 91
+        C275 153 175 228 150 255Z"/>
+
+      <path class="heart-trace three"
+        pathLength="1000"
+        d="M150 255 C125 228 25 153 25 91
+        C25 25 105 4 150 70
+        C195 4 275 25 275 91
+        C275 153 175 228 150 255Z"/>
+
+      <!-- Блик -->
+      <path class="heart-shine"
+        d="M49 103 C42 58 75 35 108 49
+        C124 55 133 68 139 83"
+        fill="none"
+        stroke="url(#shineGradient)"
+        stroke-width="8"
+        stroke-linecap="round"
+      />
+
+      <path
+        d="M43 118 Q43 165 104 213"
+        fill="none"
+        stroke="#ffb5df"
+        stroke-width="3"
+        stroke-linecap="round"
+        opacity=".35"
+      />
+
+      <ellipse cx="92" cy="73" rx="13" ry="5"
+        fill="white" opacity=".3"
+        transform="rotate(-35 92 73)"/>
+
+    </svg>
+  </div>
+
+  <div class="footer">JUST FOR YOU ✨</div>
+
+</div>
+
+<script>
+const stars = document.getElementById("stars");
+const sparks = document.getElementById("sparks");
+const hearts = document.getElementById("hearts");
+const fireflies = document.getElementById("fireflies");
+const scene = document.querySelector(".scene");
+const mainHeart = document.getElementById("mainHeart");
+
+/* Звёзды */
+for (let i = 0; i < 95; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+
+  const size = Math.random() * 2.5 + 1;
+
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.setProperty("--duration",
+    (1.5 + Math.random() * 3) + "s");
+
+  stars.appendChild(star);
+}
+
+/* Фоновые искры */
+for (let i = 0; i < 40; i++) {
+  const spark = document.createElement("div");
+  spark.className = "spark";
+
+  spark.style.left = Math.random() * 100 + "%";
+  spark.style.top = Math.random() * 100 + "%";
+  spark.style.setProperty("--duration",
+    (2 + Math.random() * 4) + "s");
+  spark.style.setProperty("--delay",
+    (-Math.random() * 5) + "s");
+
+  sparks.appendChild(spark);
+}
+
+/* Летающие сердечки */
+const symbols = ["♡", "♥", "💗", "✧", "♡"];
+
+for (let i = 0; i < 17; i++) {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+
+  heart.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  heart.style.setProperty("--left",
+    (5 + Math.random() * 90) + "%");
+  heart.style.setProperty("--top",
+    (25 + Math.random() * 65) + "%");
+  heart.style.setProperty("--size",
+    (12 + Math.random() * 17) + "px");
+  heart.style.setProperty("--time",
+    (5 + Math.random() * 6) + "s");
+  heart.style.setProperty("--delay",
+    (-Math.random() * 10) + "s");
+
+  hearts.appendChild(heart);
+}
+
+/* Огоньки */
+for (let i = 0; i < 24; i++) {
+  const light = document.createElement("div");
+  light.className = "firefly";
+
+  light.style.setProperty("--left",
+    (5 + Math.random() * 90) + "%");
+  light.style.setProperty("--top",
+    (35 + Math.random() * 60) + "%");
+  light.style.setProperty("--size",
+    (3 + Math.random() * 4) + "px");
+  light.style.setProperty("--time",
+    (3 + Math.random() * 5) + "s");
+  light.style.setProperty("--delay",
+    (-Math.random() * 8) + "s");
+  light.style.setProperty("--move",
+    (-50 + Math.random() * 100) + "px");
+
+  fireflies.appendChild(light);
+}
+
+/* =================================
+   ИНТЕРАКТИВНОЕ СЕРДЦЕ
+================================= */
+
+const tapSymbols = ["💗", "💕", "💖", "💓", "❤️", "💘", "♡"];
+const loveWords = [
+  "LOVE YOU",
+  "MY STAR",
+  "FOREVER",
+  "BEAUTIFUL",
+  "MY LOVE",
+  "SPECIAL",
+  "JUST FOR YOU"
+];
+
+let activeEffects = 0;
+const maxEffects = 28;
+
+function createTapEffect(x, y, text, isWord = false) {
+  if (activeEffects >= maxEffects) return;
+
+  activeEffects++;
+
+  const element = document.createElement("div");
+  element.className = "tap-effect";
+  element.textContent = text;
+
+  const angle = Math.random() * Math.PI * 2;
+  const distance = isWord
+    ? 65 + Math.random() * 55
+    : 65 + Math.random() * 105;
+
+  const moveX = Math.cos(angle) * distance;
+  const moveY = Math.sin(angle) * distance;
+
+  element.style.left = x + "px";
+  element.style.top = y + "px";
+
+  element.style.setProperty("--move-x", moveX + "px");
+  element.style.setProperty("--move-y", moveY + "px");
+  element.style.setProperty("--rotation",
+    (Math.random() * 50 - 25) + "deg");
+
+  element.style.fontSize = isWord
+    ? "12px"
+    : (19 + Math.random() * 10) + "px";
+
+  scene.appendChild(element);
+
+  element.addEventListener("animationend", () => {
+    element.remove();
+    activeEffects--;
+  }, { once: true });
+}
+
+/* Нажатие на сердце */
+let lastTap = 0;
+
+mainHeart.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+
+  const now = performance.now();
+
+  // Защита от случайного двойного события
+  if (now - lastTap < 45) return;
+  lastTap = now;
+
+  const rect = mainHeart.getBoundingClientRect();
+
+  const x = event.clientX || rect.left + rect.width / 2;
+  const y = event.clientY || rect.top + rect.height / 2;
+
+  // Анимация прожатия
+  mainHeart.classList.remove("pressed");
+  void mainHeart.offsetWidth;
+  mainHeart.classList.add("pressed");
+
+  // 6 маленьких сердечек
+  for (let i = 0; i < 6; i++) {
+    const symbol =
+      tapSymbols[Math.floor(Math.random() * tapSymbols.length)];
+
+    createTapEffect(x, y, symbol);
+  }
+
+  // Иногда вылетает романтичная надпись
+  if (Math.random() > 0.4) {
+    const word =
+      loveWords[Math.floor(Math.random() * loveWords.length)];
+
+    createTapEffect(x, y - 10, word, true);
+  }
+});
+
+mainHeart.addEventListener("animationend", (event) => {
+  if (event.animationName === "tapPress") {
+    mainHeart.classList.remove("pressed");
+  }
+});
+
+</script>
+
+</body>
+</html>
